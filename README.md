@@ -1,45 +1,35 @@
-# 🛡️ LeaseGuard AI
+# LeaseGuard AI
 
-**Smart Rent Agreement & Contract Risk Analyzer (v1.0 MVP)**
-Built for the **Pak Angels Generative & Agentic AI Mid-Hackathon**.
+**Smart Rent Agreement & Contract Risk Review (v1.0)**
+
+LeaseGuard AI helps tenants (university students, young professionals, families) and freelancers understand dense rent agreements, hostel contracts, NDAs, and service agreements before signing. Upload a PDF or a phone photo of a stamp-paper agreement to get plain-language key terms, risk-rated red flags, and a ready-to-send negotiation checklist in **English** or **Roman Urdu**.
 
 > **Legal Disclaimer:** LeaseGuard AI provides AI-assisted informational guidance only and does not constitute formal legal advice.
 
 ---
 
-## Overview
+## Key Features
 
-In Pakistan, tenants (university students, young professionals, families) and freelancers regularly sign standard stamp-paper rent agreements or service contracts without fully understanding dense legal jargon. **LeaseGuard AI** transforms uploaded PDFs or phone photos of agreements into clear, plain-language insights in **English** or **Roman Urdu** — highlighting risky or missing clauses and generating a concrete negotiation checklist within seconds.
-
----
-
-## Features (PRD v1.0 Traceability)
-
-| ID | Feature | Implementation | Priority |
-| --- | --- | --- | --- |
-| **FR-1** | File Upload | `st.file_uploader` supporting `.pdf`, `.png`, `.jpg`, `.jpeg` up to **10 MB** (enforced in `.streamlit/config.toml` and `core/document_processor.py`). | Must Have |
-| **FR-2** | Document Processing | Text-based PDFs parsed in-memory via `pypdf`; image uploads processed via `Pillow` + Gemini multimodal vision (EXIF auto-rotation included). Scanned PDFs automatically fall back to Gemini multimodal PDF reading. | Must Have |
-| **FR-3** | Language Control | User toggle between **English** and **Roman Urdu** (Latin alphabet, no Nastaliq script) prior to running analysis. | Must Have |
-| **FR-4** | Risk Analysis Engine | Calls `gemini-3.5-flash-lite` (PRD originally listed `gemini-2.5-flash`, which Google retired for new API keys; configurable via `GEMINI_MODEL`) with Pydantic structured JSON output to return: **(1) Key Terms**, **(2) Red Flags**, **(3) Missing Protections & Suggested Negotiations**, and **(4) Disclaimer**. | Must Have |
-| **FR-5** | Report Export | One-click `st.download_button` for both **Markdown (`.md`)** and **Plain Text (`.txt`)** reports including the mandatory disclaimer. | Must Have |
-| **FR-6** | Follow-up Q&A Chat | Session-scoped `st.chat_message` / `st.chat_input` grounded strictly in the uploaded contract in the selected language, with starter prompts. | Should Have |
-| **FR-7** | Risk Severity Badge | Color-coded **High**, **Medium**, and **Low** risk badges with severity filtering and summary counts. | Nice to Have |
-
-**Privacy & Security:**
-- API keys are loaded strictly from `.env` (local) or Streamlit Secrets (cloud) — never committed to GitHub.
-- Uploaded contracts are processed **strictly in memory** via `BytesIO` and never written to disk.
+- **In-Memory Document Upload (`FR-1`, `FR-2`):** Supports `.pdf`, `.png`, `.jpg`, and `.jpeg` up to **10 MB**. Text-based PDFs are parsed via `pypdf`; scanned PDFs and phone photos are processed directly with Gemini multimodal vision (`Pillow` with EXIF auto-rotation). Files stay strictly in memory and are never saved to disk.
+- **English & Roman Urdu Output (`FR-3`):** Toggle between plain **English** and natural **Roman Urdu** (Latin alphabet with bold English legal terms like **Security Deposit**, **Notice Period**, and **Rent**).
+- **Structured Risk Analysis (`FR-4`, `FR-7`):** Powered by Google Gemini (`gemini-3.5-flash-lite` by default; configurable via `GEMINI_MODEL`) with Pydantic structured JSON output:
+  - **Key Terms Strip:** Monthly Rent/Fee, Security Deposit, Duration, and Notice Period.
+  - **Overall Risk Banner:** Flat risk summary with a segmented `High / Medium / Low` distribution bar.
+  - **Red Flags:** Filterable by severity (`All`, `High`, `Medium`, `Low`) and searchable by keyword, with exact quoted clauses and plain-language explanations.
+  - **Additional Terms & Missing Protections:** Expandable table of extra commercial terms and missing standard safeguards.
+- **Interactive Negotiation Checklist (`FR-4`):** Check/uncheck suggested edits (`Select All` / `Clear All`) to dynamically build a **Copy Message for Landlord / Client** ready for WhatsApp or email.
+- **Follow-up Q&A (`FR-6`):** Session-scoped chat grounded strictly in the uploaded contract, with quick starter questions.
+- **One-Click Report Export (`FR-5`):** Download the complete analysis as **Markdown (`.md`)** or **Plain Text (`.txt`)**, including the mandatory legal disclaimer.
+- **Built-in Demo Samples:** Load a sample Pakistani residential rent agreement or freelance contract in one click.
 
 ---
 
 ## Tech Stack
 
-- **Python**
-- **Streamlit** (`streamlit`)
-- **Google Gemini API** (`gemini-3.5-flash-lite` via `google-genai`; configurable with `GEMINI_MODEL`)
-- **pypdf** (text extraction from PDFs)
-- **Pillow** (in-memory image handling & EXIF orientation)
-- **python-dotenv** (local `.env` loading)
-- **Pydantic** (strict structured output schema)
+- **UI:** Streamlit (`streamlit`)
+- **AI Engine:** Google Gemini API (`google-genai`, `pydantic`)
+- **Document & Image Processing:** `pypdf`, `Pillow`
+- **Configuration:** `python-dotenv`
 
 ---
 
@@ -47,21 +37,26 @@ In Pakistan, tenants (university students, young professionals, families) and fr
 
 ```text
 LeaseGuardAI/
-├── app.py                        # Streamlit UI & session orchestration
+├── app.py                              # Streamlit UI & session orchestration
 ├── core/
 │   ├── __init__.py
-│   ├── config.py                 # Constants, disclaimer, secure API key loader
-│   ├── document_processor.py     # In-memory PDF/image validation & preprocessing
-│   ├── analyzer.py               # Gemini 2.5 Flash risk analyzer & follow-up Q&A
-│   └── report_exporter.py        # Markdown (.md) & Plain Text (.txt) report builder
+│   ├── config.py                       # Constants, disclaimer, API key & model config
+│   ├── document_processor.py           # In-memory PDF/image validation & preprocessing
+│   ├── analyzer.py                     # Gemini risk analyzer & follow-up Q&A engine
+│   └── report_exporter.py              # Markdown (.md) & Plain Text (.txt) exporters
+├── assets/
+│   ├── logo.png                        # Brand logo (256x256)
+│   └── logo_icon.png                   # Rounded app & favicon icon (128x128)
 ├── samples/
-│   ├── sample_rent_agreement.txt # Demo Pakistani rent agreement with risky clauses
-│   ├── sample_freelance_contract.txt # Demo freelance contract with risky clauses
-│   └── generate_samples.py       # Pure-Python script to create demo .pdf files
+│   ├── sample_rent_agreement.pdf       # Demo rent agreement with planted risky clauses
+│   ├── sample_rent_agreement.txt
+│   ├── sample_freelance_contract.pdf   # Demo freelance contract with planted risky clauses
+│   ├── sample_freelance_contract.txt
+│   └── generate_samples.py             # Pure-Python PDF sample generator
 ├── .streamlit/
-│   └── config.toml               # Theme & 10 MB upload cap
-├── .env.example                  # Template for local GEMINI_API_KEY
-├── .gitignore                    # Protects .env & .streamlit/secrets.toml
+│   └── config.toml                     # Theme & 10 MB upload cap
+├── .env.example                        # Environment variable template
+├── .gitignore                          # Excludes .env, .venv, and secrets
 ├── requirements.txt
 └── README.md
 ```
@@ -70,12 +65,12 @@ LeaseGuardAI/
 
 ## Local Setup
 
-1. **Clone or open the project folder:**
+1. **Navigate to the project directory:**
    ```bash
    cd LeaseGuardAI
    ```
 
-2. **Create a virtual environment & install dependencies:**
+2. **Create a virtual environment and install dependencies:**
    ```bash
    python -m venv .venv
    # Windows PowerShell:
@@ -91,41 +86,33 @@ LeaseGuardAI/
      ```bash
      cp .env.example .env
      ```
-   - Open `.env` and set your key:
+   - Add your key from [Google AI Studio](https://aistudio.google.com/apikey):
      ```env
      GEMINI_API_KEY=your_actual_gemini_api_key
      ```
 
-4. **(Optional) Generate sample PDFs for upload testing:**
-   ```bash
-   python samples/generate_samples.py
-   ```
-   *(The sidebar's **Quick Demo Samples** buttons also work out of the box even before running this script.)*
-
-5. **Run the app:**
+4. **Run the application:**
    ```bash
    streamlit run app.py
    ```
+   Open **http://localhost:8501** in your browser.
 
 ---
 
 ## Deploy to Streamlit Community Cloud
 
-1. Push this repository to **GitHub** (verify `.env` and `.streamlit/secrets.toml` are NOT committed — `.gitignore` protects both).
+1. Push this repository to **GitHub** (`.gitignore` ensures `.env`, `.venv/`, and `.streamlit/secrets.toml` are never committed).
 2. Go to [share.streamlit.io](https://share.streamlit.io) and click **New app**.
-3. Select your GitHub repo, branch (`main`), and main file path: `app.py`.
-4. Open **Advanced settings → Secrets** and add:
+3. Select your repository, branch (`main`), and main file path: `app.py`.
+4. Under **Advanced settings → Secrets**, add:
    ```toml
    GEMINI_API_KEY = "your_actual_gemini_api_key"
    ```
-5. Click **Deploy!**
-
-### Alternative: Hugging Face Spaces
-Create a new Space with SDK **Streamlit**, push the repository files, and add `GEMINI_API_KEY` under **Settings → Variables and secrets**.
+5. Click **Deploy**.
 
 ---
 
-## Future Roadmap (v2.0)
-- Interactive RAG-based Follow-up Q&A for very large multi-document contracts.
-- Side-by-side comparison of two contract versions (before vs. after negotiation).
-- Native Urdu (Nastaliq) script output and voice summary playback.
+## Privacy & Security
+
+- Uploaded contracts are processed **strictly in memory** (`BytesIO`) and are never written to disk or persisted on any server.
+- API keys are loaded solely from `.env` (local) or Streamlit Secrets (cloud).
