@@ -1,0 +1,32 @@
+FREELANCE SOFTWARE DEVELOPMENT AGREEMENT (DEMO SAMPLE)
+(Intentionally contains risky clauses for LeaseGuard AI testing)
+
+This Independent Contractor Services Agreement is entered into on February 1, 2027, BETWEEN:
+Client: Apex Digital Ventures LLC ("CLIENT")
+AND
+Contractor: Mr. Bilal Ahmed, Independent Full-Stack Developer ("CONTRACTOR").
+
+1. SCOPE OF WORK & REVISIONS
+The Contractor agrees to design, develop, test, and deploy a complete e-commerce web application, including any additional features, third-party integrations, or redesigns requested by the Client at any time during the project to achieve "full client satisfaction," at no additional cost. Unlimited rounds of revisions are included.
+
+2. COMPENSATION & PAYMENT TERMS
+The total fixed project fee is USD 2,400 (or equivalent in PKR). Payment shall be made within ninety (90) days ("Net-90") after the Client successfully launches the product and receives revenue from end customers ("pay when paid"). No advance deposit is payable.
+
+3. INTELLECTUAL PROPERTY OWNERSHIP
+Effective immediately upon signing this Agreement, ALL code, designs, reusable libraries, pre-existing boilerplates, algorithms, and work-in-progress created by the Contractor—whether paid or unpaid—shall automatically become the exclusive worldwide property of the Client, including the Contractor's personal open-source utilities.
+
+4. TERMINATION & CANCELLATION
+The Client may terminate this Agreement at any time with immediate effect and zero written notice for any reason. Upon termination, the Client owes no kill fee and no compensation for partially completed milestones. The Contractor must give forty-five (45) days' written notice to terminate.
+
+5. NON-COMPETE & EXCLUSIVITY
+During this project and for thirty-six (36) months after termination, the Contractor shall not build web applications, e-commerce sites, or software for any other business globally in the retail, tech, or SaaS industries.
+
+6. LIABILITY & INDEMNIFICATION
+The Contractor agrees to unlimited personal financial liability and shall indemnify and hold the Client harmless against all claims, consequential losses, lost profits, or third-party lawsuits, even where such claims exceed the total project fee.
+
+7. CONFIDENTIALITY
+The Contractor's confidentiality obligations survive indefinitely, whereas the Client has no obligation to protect the Contractor's proprietary tools or rates.
+
+Signed:
+Client Representative: ______________________
+Contractor:            ______________________

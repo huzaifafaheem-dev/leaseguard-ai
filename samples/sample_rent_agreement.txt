@@ -1,0 +1,42 @@
+RESIDENTIAL RENT AGREEMENT (PAKISTAN — DEMO SAMPLE)
+(Intentionally contains risky clauses for LeaseGuard AI testing)
+
+This Rent Agreement is made on the 1st day of January, 2027, at Karachi, Pakistan, BETWEEN:
+Landlord: Mr. Muhammad Kamran Siddiqui, S/O Abdul Ghaffar, CNIC 42101-XXXXXXX-1
+(hereinafter referred to as the "FIRST PARTY / LANDLORD")
+AND
+Tenant: Ms. Ayesha Malik, D/O Tariq Malik, CNIC 42201-XXXXXXX-2
+(hereinafter referred to as the "SECOND PARTY / TENANT").
+
+Property: 2-Bedroom Upper Portion, House No. 14-B, Block 7, Gulshan-e-Iqbal, Karachi.
+
+1. TENURE & RENEWAL
+This agreement shall remain valid for eleven (11) months commencing from January 1, 2027. Upon expiry, the Landlord reserves the sole discretion to renew the lease at any revised monthly rent deemed appropriate by the Landlord, with no fixed upper cap on annual rent increase.
+
+2. MONTHLY RENT & LATE PENALTY
+The Tenant shall pay a monthly rent of PKR 55,000/- in advance on or before the 5th day of each calendar month. In case of any delay beyond the 5th day, a late-payment penalty of PKR 2,500/- per day shall automatically apply.
+
+3. SECURITY DEPOSIT
+The Tenant shall pay a security deposit of PKR 165,000/- (three months' rent) prior to taking possession. This security deposit shall be treated as non-refundable in case the Tenant vacates before completing the full 11 months. Even after expiry of the tenure, the Landlord may deduct any amount deemed fit for general wear and tear, repainting, polishing, or renovations without furnishing third-party receipts. No fixed deadline is stated for returning any remaining balance.
+
+4. TERMINATION & EVICTION NOTICE
+The Tenant must provide at least sixty (60) days' written notice prior to vacating the premises, failing which the entire security deposit shall stand forfeited. However, the Landlord may terminate this agreement and require the Tenant to vacate within seven (7) days at any time without assigning any reason.
+
+5. MAINTENANCE & STRUCTURAL REPAIRS
+All repairs and maintenance expenses of the premises—including major plumbing leaks, underground water tank seepage, main electrical wiring replacement, roof waterproofing, and structural cracks—shall be borne solely by the Tenant at the Tenant's own expense.
+
+6. UTILITIES & EXISTING DUES
+All electricity (K-Electric), gas (SSGC), water, sewerage, and society maintenance charges shall be paid by the Tenant. No opening meter readings or clearance proof of previous dues are attached.
+
+7. LANDLORD ENTRY & INSPECTION
+The Landlord or any authorized representative may enter and inspect the premises at any time of day or night without prior notice to the Tenant.
+
+8. SUBLETTING, GUESTS & PENALTIES
+The Tenant shall not allow any overnight family guest or visiting relative without written permission from the Landlord. Violation may result in an immediate fine of PKR 25,000/- per occurrence.
+
+9. DISPUTE RESOLUTION
+In case of any dispute regarding rent, deposit, or possession, the Landlord's decision shall be final and binding.
+
+IN WITNESS WHEREOF, the parties have signed this agreement on the date written above.
+First Party (Landlord): ______________________   CNIC: ______________________
+Second Party (Tenant):  ______________________   Witness 1: _________________
